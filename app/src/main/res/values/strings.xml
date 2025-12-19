@@ -1,3 +1,8 @@
 <resources>
     <string name="app_name">AHenriquezEva1</string>
+    <string name="logotipo">logotipo</string>
+    <string name="pastel_de_choclo">Pastel de Choclo</string>
+    <string name="cazuela">Cazuela</string>
+    <string name="imagenplatocazuela">imagenplatocazuela</string>
+    <string name="imagenplatopastel">imagenplatopastel</string>
 </resources>
