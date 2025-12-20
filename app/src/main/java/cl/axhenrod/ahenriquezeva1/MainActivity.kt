@@ -29,7 +29,7 @@ class MainActivity : AppCompatActivity() {
             iniciandoVistas()
             pastelChoclo = ItemMenu("Pastel de Choclo", "12000")
             cazuela = ItemMenu("Cazuela", "10000")
-            cuentaMesa = CuentaMesa(1)
+            cuentaMesa = CuentaMesa()
             cuentaMesa.propina = true
             pastelChoclo.precioformateado()
             cazuela.precioformateado()
