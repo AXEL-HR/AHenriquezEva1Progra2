@@ -70,4 +70,35 @@
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintTop_toBottomOf="@+id/idPlatopastel"
         app:srcCompat="@drawable/cazuela_de_vacuno" />
+
+    <Switch
+        android:id="@+id/sPropina"
+        android:layout_width="119dp"
+        android:layout_height="52dp"
+        android:layout_marginStart="168dp"
+        android:layout_marginBottom="36dp"
+        android:layoutDirection="rtl"
+        android:text="@string/propina"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintStart_toStartOf="parent" />
+
+    <TextView
+        android:id="@+id/tvPreciopastel"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginStart="16dp"
+        android:layout_marginTop="48dp"
+        android:text="TextView"
+        app:layout_constraintStart_toEndOf="@+id/idPlatopastel"
+        app:layout_constraintTop_toBottomOf="@+id/tvPlatopastel" />
+
+    <TextView
+        android:id="@+id/tvPreciocazuela"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginStart="16dp"
+        android:layout_marginTop="52dp"
+        android:text="TextView"
+        app:layout_constraintStart_toEndOf="@+id/idCazuela"
+        app:layout_constraintTop_toBottomOf="@+id/tvCazuela" />
 </androidx.constraintlayout.widget.ConstraintLayout>
