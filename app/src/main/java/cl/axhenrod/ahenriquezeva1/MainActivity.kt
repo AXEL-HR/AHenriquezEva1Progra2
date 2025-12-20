@@ -7,9 +7,7 @@ import android.text.TextWatcher
 import android.widget.*
 import androidx.appcompat.app.AppCompatActivity
 import cl.axhenrod.ahenriquezeva1.Modelo.*
-
 class MainActivity : AppCompatActivity() {
-
     private lateinit var cuentaMesa: CuentaMesa
     private lateinit var pastelChoclo: ItemMenu
     private lateinit var cazuela: ItemMenu
@@ -54,6 +52,7 @@ class MainActivity : AppCompatActivity() {
                 val cantidad = s.toString().toIntOrNull() ?: 0
                 cuentaMesa.agregarItem(pastelChoclo, cantidad)
                 actualizar()
+                limpiarOrden()
             }
         })
         cantidadCazuela.addTextChangedListener(object : TextWatcher {
@@ -63,6 +62,7 @@ class MainActivity : AppCompatActivity() {
                 val cantidad = s.toString().toIntOrNull() ?: 0
                 cuentaMesa.agregarItem(cazuela, cantidad)
                 actualizar()
+                limpiarOrden()
             }
         })
         tipSwitch.setOnCheckedChangeListener { _, isChecked ->
@@ -85,5 +85,14 @@ class MainActivity : AppCompatActivity() {
         cantidadTotal.text = cuentaMesa.cantidadFormateada(totalConPropina)
 
         tipSwitch.isChecked = cuentaMesa.propina
+    }
+    private fun limpiarOrden() {
+        val pastelCant = cantidadChoclo.text.toString().toIntOrNull() ?: 0
+        val cazuelaCant = cantidadCazuela.text.toString().toIntOrNull() ?: 0
+        if (pastelCant == 0 && cazuelaCant == 0 ) {
+        cuentaMesa.limpiarOrden()
+        cuentaMesa.propina = true
+        tipSwitch.isChecked = false
+        actualizar()}
     }
 }

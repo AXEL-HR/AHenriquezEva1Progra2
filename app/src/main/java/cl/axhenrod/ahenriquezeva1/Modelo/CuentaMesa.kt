@@ -3,11 +3,9 @@ package cl.axhenrod.ahenriquezeva1.Modelo
 class CuentaMesa() {
     private val _items: MutableList<ItemMesa> = mutableListOf()
     var propina: Boolean = true
-
     fun agregarItem(itemMenu: ItemMenu, cantidad: Int) {
         _items.add(ItemMesa(itemMenu, cantidad))
     }
-
     fun calcularTotalSinPropina(): Int {
         return _items.sumOf { it.calcularSubtotal() }
     }
@@ -19,7 +17,9 @@ class CuentaMesa() {
     fun calcularTotalConPropina(): Int {
         return calcularTotalSinPropina() + calcularPropina()
     }
-
+    fun limpiarOrden() {
+        _items.clear()
+    }
     fun hacerPedido(nombre: String): ItemMesa? {
         return _items.find { it.itemMenu.nombre == nombre }
     }
