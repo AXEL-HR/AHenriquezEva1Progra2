@@ -6,7 +6,9 @@
     <string name="imagenplatocazuela">imagenplatocazuela</string>
     <string name="imagenplatopastel">imagenplatopastel</string>
     <string name="propina">Propina</string>
-    <string name="cant">Can´t.</string>
+    <string name="cant">Cant.</string>
     <string name="cantidad_cazuela">Cantidad Cazuela</string>
     <string name="cantidad_pastel_de_choclo">Cantidad Pastel de choclo</string>
+    <string name="comida">Comida</string>
+    <string name="total">TOTAL</string>
 </resources>

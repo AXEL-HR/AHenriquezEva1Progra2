@@ -8,20 +8,17 @@
     android:background="#FFFFFF"
     android:backgroundTint="#FFFFFF"
     tools:context=".MainActivity">
-
-
     <EditText
         android:id="@+id/etCantcazuela"
         android:layout_width="176dp"
         android:layout_height="51dp"
-        android:autofillHints="cantidad"
-        android:ems="2"
+        android:importantForAutofill="no"
+        android:text="0"
         android:hint="@string/cantidad_cazuela"
         android:inputType="number"
         android:textColorHint="#757575"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintTop_toBottomOf="@+id/tvCazuela" />
-
     <TextView
         android:id="@+id/tvCantcaz"
         android:layout_width="wrap_content"
@@ -29,7 +26,6 @@
         android:text="@string/cant"
         app:layout_constraintStart_toStartOf="@+id/tvCazuela"
         app:layout_constraintTop_toBottomOf="@+id/tvCazuela" />
-
     <ImageView
         android:id="@+id/idlogo"
         android:layout_width="150dp"
@@ -40,7 +36,6 @@
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintTop_toTopOf="parent"
         app:srcCompat="@drawable/logo1" />
-
     <TextView
         android:id="@+id/tvPlatopastel"
         android:layout_width="wrap_content"
@@ -52,7 +47,6 @@
         android:textColor="#000000"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintTop_toBottomOf="@+id/idlogo" />
-
     <TextView
         android:id="@+id/tvCazuela"
         android:layout_width="wrap_content"
@@ -64,7 +58,6 @@
         android:textColor="#000000"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintTop_toBottomOf="@+id/tvPlatopastel" />
-
     <ImageView
         android:id="@+id/idPlatopastel"
         android:layout_width="170dp"
@@ -76,7 +69,6 @@
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintTop_toBottomOf="@+id/idlogo"
         app:srcCompat="@drawable/pastelchoclo" />
-
     <ImageView
         android:id="@+id/idCazuela"
         android:layout_width="170dp"
@@ -88,52 +80,48 @@
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintTop_toBottomOf="@+id/idPlatopastel"
         app:srcCompat="@drawable/cazuela_de_vacuno" />
-
     <Switch
         android:id="@+id/sPropina"
         android:layout_width="119dp"
         android:layout_height="52dp"
-        android:layout_marginStart="200dp"
-        android:layout_marginBottom="64dp"
+        android:layout_marginStart="224dp"
+        android:layout_marginBottom="72dp"
         android:layoutDirection="rtl"
         android:text="@string/propina"
         android:textColor="#000000"
+        android:textStyle="bold"
         app:layout_constraintBottom_toBottomOf="parent"
         app:layout_constraintStart_toStartOf="parent"
         tools:ignore="UseSwitchCompatOrMaterialXml" />
-
     <TextView
-        android:id="@+id/tvPreciopastel"
+        android:id="@+id/tvtotalpastel"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
         android:layout_marginTop="75dp"
-        android:text=""
+        android:text="$0"
         android:textColor="#000000"
         app:layout_constraintStart_toStartOf="@+id/tvPlatopastel"
         app:layout_constraintTop_toBottomOf="@+id/tvPlatopastel" />
-
     <TextView
-        android:id="@+id/tvPreciocazuela"
+        android:id="@+id/tvtotalcazuela"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
         android:layout_marginTop="75dp"
-        android:text=""
+        android:text="$0"
         android:textColor="#000000"
         app:layout_constraintStart_toStartOf="@+id/tvCazuela"
         app:layout_constraintTop_toBottomOf="@+id/tvCazuela" />
-
     <EditText
         android:id="@+id/etCantplatopastel"
         android:layout_width="175dp"
         android:layout_height="50dp"
-        android:autofillHints="cantidad"
-        android:ems="2"
+        android:importantForAutofill="no"
+        android:text="0"
         android:hint="@string/cantidad_pastel_de_choclo"
         android:inputType="number"
         android:textColorHint="#757575"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintTop_toBottomOf="@+id/tvPlatopastel" />
-
     <TextView
         android:id="@+id/tvCantplapas"
         android:layout_width="wrap_content"
@@ -141,4 +129,58 @@
         android:text="@string/cant"
         app:layout_constraintStart_toStartOf="@+id/tvPlatopastel"
         app:layout_constraintTop_toBottomOf="@+id/tvPlatopastel" />
+    <TextView
+        android:id="@+id/tvTotal"
+        android:layout_width="93dp"
+        android:layout_height="38dp"
+        android:layout_marginStart="88dp"
+        android:layout_marginBottom="32dp"
+        android:text="@string/total"
+        android:textColor="#000000"
+        android:textSize="24sp"
+        android:textStyle="bold"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintStart_toStartOf="parent" />
+    <TextView
+        android:id="@+id/tvComida"
+        android:layout_width="95dp"
+        android:layout_height="31dp"
+        android:layout_marginStart="88dp"
+        android:layout_marginBottom="128dp"
+        android:text="@string/comida"
+        android:textColor="#000000"
+        android:textSize="20sp"
+        android:textStyle="bold"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintStart_toStartOf="parent" />
+
+    <TextView
+        android:id="@+id/tvSubtotal"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginEnd="100dp"
+        android:layout_marginBottom="136dp"
+        android:text="$0"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintEnd_toEndOf="parent" />
+
+    <TextView
+        android:id="@+id/tvTotalpropina"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginEnd="100dp"
+        android:layout_marginBottom="84dp"
+        android:text="$0"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintEnd_toEndOf="parent" />
+
+    <TextView
+        android:id="@+id/tvCantidadtotal"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginEnd="96dp"
+        android:layout_marginBottom="32dp"
+        android:text="$0"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintEnd_toEndOf="parent" />
 </androidx.constraintlayout.widget.ConstraintLayout>

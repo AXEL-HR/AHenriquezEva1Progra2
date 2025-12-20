@@ -2,49 +2,88 @@ package cl.axhenrod.ahenriquezeva1
 
 import android.os.Bundle
 import androidx.activity.enableEdgeToEdge
+import android.text.Editable
+import android.text.TextWatcher
 import android.widget.*
 import androidx.appcompat.app.AppCompatActivity
-import androidx.core.view.ViewCompat
-import androidx.core.view.WindowInsetsCompat
-import java.text.NumberFormat
-import java.util.Locale
+import cl.axhenrod.ahenriquezeva1.Modelo.*
 
 class MainActivity : AppCompatActivity() {
-    private val valorpastel = 12000
-    private val valorcazuela = 10000
-    private val valorpropina = 0.10
-    private var incluirPropina = false
 
-
+    private lateinit var cuentaMesa: CuentaMesa
+    private lateinit var pastelChoclo: ItemMenu
+    private lateinit var cazuela: ItemMenu
+    private lateinit var cantidadChoclo: EditText
+    private lateinit var cantidadCazuela: EditText
+    private lateinit var pastelPedido: TextView
+    private lateinit var cazuelaPedido: TextView
+    private lateinit var sinPropina: TextView
+    private lateinit var tipSwitch: Switch
+    private lateinit var cantidadPropina: TextView
+    private lateinit var cantidadTotal: TextView
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         enableEdgeToEdge()
         setContentView(R.layout.activity_main)
-        ViewCompat.setOnApplyWindowInsetsListener(findViewById(R.id.main)) { v, insets ->
-            val systemBars = insets.getInsets(WindowInsetsCompat.Type.systemBars())
-            v.setPadding(systemBars.left, systemBars.top, systemBars.right, systemBars.bottom)
-            insets
+            iniciandoVistas()
+            pastelChoclo = ItemMenu("Pastel de Choclo", "12000")
+            cazuela = ItemMenu("Cazuela", "10000")
+            cuentaMesa = CuentaMesa(1)
+            cuentaMesa.propina = true
+            pastelChoclo.precioformateado()
+            cazuela.precioformateado()
+            iniciarListeners()
+            actualizar()
         }
-        @Suppress("DEPRECATION")
-        fun formatCLP(amount: Int): String {
-            val chileLocale = Locale("es", "CL")
-            val formatter = NumberFormat.getCurrencyInstance(chileLocale)
-            return formatter.format(amount)
-        }
-        val preciopastel: TextView = findViewById(R.id.tvPreciopastel)
-        val preciocazuela: TextView = findViewById(R.id.tvPreciocazuela)
-        val propina: Switch = findViewById(R.id.sPropina)
-
-        preciopastel.text = formatCLP(valorpastel)
-        preciocazuela.text = formatCLP(valorcazuela)
-        propina.setOnCheckedChangeListener { _, isChecked ->
-            incluirPropina = isChecked
-        }
-
+    private fun iniciandoVistas() {
+        cantidadChoclo = findViewById(R.id.etCantplatopastel)
+        cantidadCazuela = findViewById(R.id.etCantcazuela)
+        pastelPedido = findViewById(R.id.tvtotalpastel)
+        cazuelaPedido = findViewById(R.id.tvtotalcazuela)
+        sinPropina = findViewById(R.id.tvSubtotal)
+        tipSwitch = findViewById(R.id.sPropina)
+        cantidadPropina = findViewById(R.id.tvTotalpropina)
+        cantidadTotal = findViewById(R.id.tvCantidadtotal)
     }
+    private fun iniciarListeners() {
+        cantidadChoclo.addTextChangedListener(object : TextWatcher {
+            override fun beforeTextChanged(s: CharSequence?, start: Int, count: Int, after: Int) {}
+            override fun onTextChanged(s: CharSequence?, start: Int, before: Int, count: Int) {}
+            override fun afterTextChanged(s: Editable?) {
+                val cantidad = s.toString().toIntOrNull() ?: 0
+                cuentaMesa.agregarItem(pastelChoclo, cantidad)
+                actualizar()
+            }
+        })
+        cantidadCazuela.addTextChangedListener(object : TextWatcher {
+            override fun beforeTextChanged(s: CharSequence?, start: Int, count: Int, after: Int) {}
+            override fun onTextChanged(s: CharSequence?, start: Int, before: Int, count: Int) {}
+            override fun afterTextChanged(s: Editable?) {
+                val cantidad = s.toString().toIntOrNull() ?: 0
+                cuentaMesa.agregarItem(cazuela, cantidad)
+                actualizar()
+            }
+        })
+        tipSwitch.setOnCheckedChangeListener { _, isChecked ->
+            cuentaMesa.propina = isChecked
+            actualizar()
+        }
+    }
+    private fun actualizar() {
+        val pastelItem = cuentaMesa.hacerPedido("Pastel de Choclo")
+        val cazuelaItem = cuentaMesa.hacerPedido("Cazuela")
+        pastelPedido.text = pastelItem?.subtotalFormateado() ?: "$0"
+        cazuelaPedido.text = cazuelaItem?.subtotalFormateado() ?: "$0"
 
+        val totalSinPropina = cuentaMesa.calcularTotalSinPropina()
+        val propina = cuentaMesa.calcularPropina()
+        val totalConPropina = cuentaMesa.calcularTotalConPropina()
 
+        sinPropina.text = cuentaMesa.cantidadFormateada(totalSinPropina)
+        cantidadPropina.text = cuentaMesa.cantidadFormateada(propina)
+        cantidadTotal.text = cuentaMesa.cantidadFormateada(totalConPropina)
 
-
+        tipSwitch.isChecked = cuentaMesa.propina
+    }
 }
